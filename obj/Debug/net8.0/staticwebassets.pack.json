@@ -1,0 +1,33 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\MINI PROJECTS\\TaskLite — Simple Task Manager\\obj\\Debug\\net8.0\\scopedcss\\projectbundle\\TaskLite.bundle.scp.css",
+      "PackagePath": "staticwebassets\\TaskLite.bundle.scp.css"
+    },
+    {
+      "Id": "C:\\MINI PROJECTS\\TaskLite — Simple Task Manager\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "C:\\MINI PROJECTS\\TaskLite — Simple Task Manager\\wwwroot\\favicon.ico",
+      "PackagePath": "staticwebassets\\favicon.ico"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.TaskLite.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.TaskLite.props",
+      "PackagePath": "build\\TaskLite.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.TaskLite.props",
+      "PackagePath": "buildMultiTargeting\\TaskLite.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.TaskLite.props",
+      "PackagePath": "buildTransitive\\TaskLite.props"
+    }
+  ],
+  "ElementsToRemove": []
+}

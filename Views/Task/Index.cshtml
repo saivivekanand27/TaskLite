@@ -1,0 +1,144 @@
+@model TaskLite.Models.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "All Tasks";
+    ViewData["PageTitle"] = "All Tasks";
+}
+
+@* ====================================================================
+   CONTROLS BAR — Search, filter, and add button (same as dashboard)
+   ==================================================================== *@
+<div class="controls-bar mb-4">
+    <form method="get" asp-controller="Task" asp-action="Index" class="controls-form">
+        <!-- Search input -->
+        <div class="search-input-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text"
+                   name="search"
+                   class="form-control search-input"
+                   placeholder="Search tasks..."
+                   value="@Model.SearchTerm"
+                   autocomplete="off" />
+        </div>
+
+        <!-- Status filter dropdown -->
+        <select name="status" class="form-select filter-select" onchange="this.form.submit()">
+            <option value="">All Status</option>
+            <option value="Completed" selected="@(Model.StatusFilter == "Completed" ? "selected" : null)">Completed</option>
+            <option value="Pending" selected="@(Model.StatusFilter == "Pending" ? "selected" : null)">Pending</option>
+            <option value="Overdue" selected="@(Model.StatusFilter == "Overdue" ? "selected" : null)">Overdue</option>
+        </select>
+
+        <button type="submit" class="btn-primary-custom" style="display:none;">Filter</button>
+    </form>
+
+    <!-- Add Task button -->
+    <a asp-controller="Task" asp-action="Create" class="btn-primary-custom" id="addTaskBtnAll">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;vertical-align:-1px;">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+        </svg>
+        Add Task
+    </a>
+</div>
+
+@* ====================================================================
+   TASK TABLE — Same layout as dashboard, showing all tasks
+   ==================================================================== *@
+<div class="table-card">
+    @if (Model.RecentTasks.Any())
+    {
+        <table class="task-table">
+            <thead>
+                <tr>
+                    <th>Task</th>
+                    <th>Description</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var task in Model.RecentTasks)
+                {
+                    var displayStatus = task.DisplayStatus;
+                    var isOverdue = displayStatus == TaskLite.Models.TaskItemStatus.Overdue;
+                    <tr class="task-row">
+                        <td class="task-title-cell">@task.Title</td>
+                        <td class="task-desc-cell">
+                            @if (!string.IsNullOrEmpty(task.Description))
+                            {
+                                @(task.Description.Length > 45
+                                    ? task.Description.Substring(0, 45) + "…"
+                                    : task.Description)
+                            }
+                        </td>
+                        <td class="task-date-cell @(isOverdue ? "text-overdue" : "")">
+                            @if (task.DueDate.HasValue)
+                            {
+                                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;vertical-align:-1px;">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                                </svg>
+                                @task.DueDate.Value.ToString("MMM dd, yyyy")
+                            }
+                            else
+                            {
+                                <span class="text-muted-custom">No date</span>
+                            }
+                        </td>
+                        <td>
+                            @if (displayStatus == TaskLite.Models.TaskItemStatus.Completed)
+                            {
+                                <span class="badge-completed">Completed</span>
+                            }
+                            else if (displayStatus == TaskLite.Models.TaskItemStatus.Overdue)
+                            {
+                                <span class="badge-overdue">Overdue</span>
+                            }
+                            else
+                            {
+                                <span class="badge-pending">Pending</span>
+                            }
+                        </td>
+                        <td class="task-actions-cell">
+                            <a asp-controller="Task" asp-action="Edit" asp-route-id="@task.Id" class="action-edit">Edit</a>
+                            <a asp-controller="Task" asp-action="Delete" asp-route-id="@task.Id" class="action-delete">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <div class="empty-state">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                <rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>
+            </svg>
+            <h3 class="empty-state-title">No tasks found</h3>
+            <p class="empty-state-desc">
+                @if (!string.IsNullOrEmpty(Model.SearchTerm) || !string.IsNullOrEmpty(Model.StatusFilter))
+                {
+                    <span>No tasks match your current filters. Try adjusting your search.</span>
+                }
+                else
+                {
+                    <span>You haven't created any tasks yet.</span>
+                }
+            </p>
+            <a asp-controller="Task" asp-action="Create" class="btn-primary-custom">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:4px;vertical-align:-1px;">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+                Add your first task
+            </a>
+        </div>
+    }
+</div>

@@ -1,0 +1,37 @@
+@model TaskLite.Models.TaskItem
+@{
+    ViewData["Title"] = "Delete Task";
+    ViewData["PageTitle"] = "Delete Task";
+}
+
+@* ====================================================================
+   DELETE CONFIRMATION — Centered card with warning and action buttons
+   ==================================================================== *@
+<div class="form-card" style="max-width: 440px;">
+    <!-- Warning icon -->
+    <div class="delete-icon-wrap">
+        <div class="delete-icon-circle">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#DC2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                <line x1="10" y1="11" x2="10" y2="17"></line>
+                <line x1="14" y1="11" x2="14" y2="17"></line>
+            </svg>
+        </div>
+    </div>
+
+    <!-- Task title being deleted -->
+    <h2 class="delete-title">Delete Task</h2>
+    <p class="delete-task-name">"@Model.Title"</p>
+    <p class="delete-warning">Are you sure you want to delete this task? This action cannot be undone.</p>
+
+    <!-- Action buttons -->
+    <div class="delete-buttons">
+        <a asp-controller="Home" asp-action="Index" class="btn-ghost">No, Cancel</a>
+        <form asp-controller="Task" asp-action="DeleteConfirmed" method="post" style="display:inline;">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.Id" />
+            <button type="submit" class="btn-danger-custom">Yes, Delete</button>
+        </form>
+    </div>
+</div>

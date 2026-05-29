@@ -1,0 +1,1025 @@
+/* ================================================================
+   TaskLite — Complete Design System & Application Styles
+   ================================================================
+   All custom CSS for the TaskLite application.
+   Uses CSS custom properties (variables) for consistency.
+   No placeholder comments — every rule is fully implemented.
+   ================================================================ */
+
+/* ----------------------------------------------------------------
+   CSS VARIABLES — Design tokens
+   ---------------------------------------------------------------- */
+:root {
+    --bg: #F8FAFC;
+    --surface: #FFFFFF;
+    --border: #E2E8F0;
+    --border-light: #F1F5F9;
+    --text-primary: #0F172A;
+    --text-secondary: #64748B;
+    --text-muted: #94A3B8;
+    --blue: #2563EB;
+    --blue-hover: #1D4ED8;
+    --blue-light: #EEF2FF;
+    --green: #16A34A;
+    --green-light: #F0FDF4;
+    --yellow: #CA8A04;
+    --yellow-light: #FEFCE8;
+    --yellow-dark: #854D0E;
+    --red: #DC2626;
+    --red-light: #FEF2F2;
+    --shadow-sm: 0px 1px 2px rgba(15, 23, 42, 0.06);
+    --shadow-md: 0px 4px 12px rgba(15, 23, 42, 0.08);
+    --radius-card: 10px;
+    --radius-btn: 8px;
+    --radius-input: 8px;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ----------------------------------------------------------------
+   RESET & BASE
+   ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-family);
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--text-primary);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* ----------------------------------------------------------------
+   APP SHELL — Sidebar + Main area flex layout
+   ---------------------------------------------------------------- */
+.app-shell {
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.main-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--bg);
+    position: relative;
+}
+
+.main-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+}
+
+/* ----------------------------------------------------------------
+   SIDEBAR
+   ---------------------------------------------------------------- */
+.sidebar {
+    width: 240px;
+    height: 100vh;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    overflow-y: auto;
+}
+
+/* Logo */
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 20px 20px 16px 20px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.sidebar-logo-text {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.3px;
+}
+
+/* Navigation */
+.sidebar-nav {
+    flex: 1;
+    padding: 12px 12px 0 12px;
+}
+
+.sidebar-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    padding: 8px 12px 6px 12px;
+    margin-top: 4px;
+}
+
+.sidebar-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 12px;
+    margin-bottom: 2px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+    border-left: 3px solid transparent;
+    position: relative;
+}
+
+.sidebar-nav-item:hover {
+    background: var(--bg);
+    color: var(--text-primary);
+}
+
+.sidebar-nav-item.active {
+    background: var(--blue-light);
+    color: var(--blue);
+    border-left: 3px solid var(--blue);
+    font-weight: 600;
+}
+
+.sidebar-nav-item.active svg {
+    stroke: var(--blue);
+}
+
+.sidebar-nav-item span:first-of-type {
+    flex: 1;
+}
+
+/* Sidebar badge */
+.sidebar-badge {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: var(--border-light);
+    color: var(--text-muted);
+    min-width: 22px;
+    text-align: center;
+}
+
+.sidebar-badge.badge-green {
+    background: var(--green-light);
+    color: var(--green);
+}
+
+.sidebar-badge.badge-yellow {
+    background: var(--yellow-light);
+    color: var(--yellow-dark);
+}
+
+.sidebar-badge.badge-red {
+    background: var(--red-light);
+    color: var(--red);
+}
+
+/* Sidebar footer (user card) */
+.sidebar-footer {
+    padding: 12px;
+    border-top: 1px solid var(--border-light);
+    margin-top: auto;
+}
+
+.sidebar-user-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: var(--bg);
+}
+
+.sidebar-user-info {
+    overflow: hidden;
+}
+
+.sidebar-user-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-user-email {
+    font-size: 11px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* ----------------------------------------------------------------
+   TOP NAVBAR
+   ---------------------------------------------------------------- */
+.top-navbar {
+    height: 60px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    padding: 0 24px;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+.top-navbar-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+}
+
+.top-navbar-search {
+    flex: 0 1 280px;
+    margin-left: 16px;
+}
+
+.top-navbar-spacer {
+    flex: 1;
+}
+
+/* ----------------------------------------------------------------
+   AVATAR CIRCLE
+   ---------------------------------------------------------------- */
+.avatar-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* ----------------------------------------------------------------
+   SEARCH INPUT
+   ---------------------------------------------------------------- */
+.search-input-wrap {
+    position: relative;
+}
+
+.search-input-wrap input {
+    padding-left: 36px;
+    height: 36px;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    background: var(--bg);
+    color: var(--text-primary);
+    width: 100%;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search-input-wrap input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-input-wrap input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+    background: var(--surface);
+}
+
+.search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    pointer-events: none;
+}
+
+/* ----------------------------------------------------------------
+   KPI CARDS
+   ---------------------------------------------------------------- */
+.kpi-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 18px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.kpi-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.kpi-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 8px;
+}
+
+.kpi-label {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.kpi-icon-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.kpi-icon-blue {
+    background: var(--blue-light);
+}
+
+.kpi-icon-green {
+    background: var(--green-light);
+}
+
+.kpi-icon-yellow {
+    background: var(--yellow-light);
+}
+
+.kpi-icon-red {
+    background: var(--red-light);
+}
+
+.kpi-number {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 4px;
+}
+
+.kpi-trend {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+}
+
+/* Thin progress bar at card bottom */
+.kpi-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+    transition: width 0.6s ease;
+}
+
+.kpi-bar-blue {
+    background: var(--blue);
+}
+
+.kpi-bar-green {
+    background: var(--green);
+}
+
+.kpi-bar-yellow {
+    background: var(--yellow);
+}
+
+.kpi-bar-red {
+    background: var(--red);
+}
+
+/* ----------------------------------------------------------------
+   CONTROLS BAR — Search + Filter + Add button row
+   ---------------------------------------------------------------- */
+.controls-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.controls-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.controls-form .search-input-wrap {
+    width: 260px;
+    flex-shrink: 0;
+}
+
+.filter-select {
+    height: 36px;
+    font-size: 13px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    background: var(--surface);
+    color: var(--text-primary);
+    padding: 0 32px 0 12px;
+    cursor: pointer;
+    min-width: 140px;
+    transition: border-color 0.15s ease;
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+/* ----------------------------------------------------------------
+   TABLE CARD & TASK TABLE
+   ---------------------------------------------------------------- */
+.table-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.task-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.task-table thead th {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border-light);
+    text-align: left;
+    white-space: nowrap;
+}
+
+.task-row {
+    border-bottom: 1px solid var(--border-light);
+    transition: background 0.12s ease;
+}
+
+.task-row:last-child {
+    border-bottom: none;
+}
+
+.task-row:hover {
+    background: var(--bg);
+}
+
+.task-row td {
+    padding: 12px 16px;
+    vertical-align: middle;
+}
+
+.task-title-cell {
+    font-weight: 500;
+    font-size: 14px;
+    color: var(--text-primary);
+    max-width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.task-desc-cell {
+    font-size: 13px;
+    color: var(--text-secondary);
+    max-width: 240px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.task-date-cell {
+    font-size: 13px;
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+
+.text-overdue {
+    color: var(--red) !important;
+}
+
+.text-overdue svg {
+    stroke: var(--red);
+}
+
+.text-muted-custom {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 12px;
+}
+
+.task-actions-cell {
+    white-space: nowrap;
+}
+
+/* ----------------------------------------------------------------
+   STATUS BADGES
+   ---------------------------------------------------------------- */
+.badge-completed,
+.badge-pending,
+.badge-overdue {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.badge-completed {
+    background: var(--green-light);
+    color: var(--green);
+}
+
+.badge-pending {
+    background: var(--yellow-light);
+    color: var(--yellow-dark);
+}
+
+.badge-overdue {
+    background: var(--red-light);
+    color: var(--red);
+}
+
+/* ----------------------------------------------------------------
+   ACTION LINKS (Edit / Delete in table rows)
+   ---------------------------------------------------------------- */
+.action-edit {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--blue);
+    margin-right: 12px;
+    transition: color 0.12s ease;
+}
+
+.action-edit:hover {
+    color: var(--blue-hover);
+    text-decoration: underline;
+}
+
+.action-delete {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--red);
+    transition: color 0.12s ease;
+}
+
+.action-delete:hover {
+    color: #B91C1C;
+    text-decoration: underline;
+}
+
+/* ----------------------------------------------------------------
+   BUTTONS
+   ---------------------------------------------------------------- */
+.btn-primary-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--blue);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-btn);
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--font-family);
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-primary-custom:hover {
+    background: var(--blue-hover);
+    color: #fff;
+    text-decoration: none;
+}
+
+.btn-primary-custom:active {
+    transform: scale(0.97);
+}
+
+.btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-btn);
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--font-family);
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-ghost:hover {
+    background: var(--bg);
+    color: var(--text-primary);
+    text-decoration: none;
+}
+
+.btn-danger-custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--red);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-btn);
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: var(--font-family);
+    cursor: pointer;
+    transition: background 0.15s ease, transform 0.1s ease;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.btn-danger-custom:hover {
+    background: #B91C1C;
+    color: #fff;
+}
+
+.btn-danger-custom:active {
+    transform: scale(0.97);
+}
+
+/* ----------------------------------------------------------------
+   TOAST NOTIFICATION
+   ---------------------------------------------------------------- */
+.toast-container {
+    position: absolute;
+    top: 72px;
+    right: 24px;
+    z-index: 999;
+}
+
+.toast-msg {
+    background: var(--text-primary);
+    color: #fff;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    box-shadow: var(--shadow-md);
+    animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ----------------------------------------------------------------
+   FORM CARD — Create / Edit / Delete shared styles
+   ---------------------------------------------------------------- */
+.form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    max-width: 520px;
+    margin: 40px auto;
+    box-shadow: var(--shadow-sm);
+}
+
+.form-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.form-card-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+    flex: 1;
+}
+
+.form-back-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    color: var(--text-secondary);
+    transition: background 0.12s ease, color 0.12s ease;
+}
+
+.form-back-link:hover {
+    background: var(--bg);
+    color: var(--text-primary);
+}
+
+.form-delete-link {
+    display: inline-flex;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--red);
+    white-space: nowrap;
+    transition: color 0.12s ease;
+}
+
+.form-delete-link:hover {
+    color: #B91C1C;
+}
+
+.form-group-custom {
+    margin-bottom: 16px;
+}
+
+.form-label-custom {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+
+.form-input-custom {
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: var(--font-family);
+    color: var(--text-primary);
+    background: var(--surface);
+    width: 100%;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.form-input-custom::placeholder {
+    color: var(--text-muted);
+}
+
+.form-input-custom:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+textarea.form-input-custom {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-validation-error {
+    display: block;
+    font-size: 12px;
+    color: var(--red);
+    margin-top: 4px;
+}
+
+.form-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-light);
+}
+
+/* ----------------------------------------------------------------
+   DELETE CONFIRMATION STYLES
+   ---------------------------------------------------------------- */
+.delete-icon-wrap {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.delete-icon-circle {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: var(--red-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.delete-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    text-align: center;
+    margin: 0 0 8px 0;
+}
+
+.delete-task-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--blue);
+    text-align: center;
+    margin: 0 0 8px 0;
+}
+
+.delete-warning {
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-align: center;
+    margin: 0 0 24px 0;
+    line-height: 1.5;
+}
+
+.delete-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* ----------------------------------------------------------------
+   EMPTY STATE
+   ---------------------------------------------------------------- */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 24px;
+    text-align: center;
+}
+
+.empty-state-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 16px 0 6px 0;
+}
+
+.empty-state-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 0 0 20px 0;
+    max-width: 300px;
+}
+
+/* ----------------------------------------------------------------
+   SCROLLBAR STYLING
+   ---------------------------------------------------------------- */
+.main-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.main-content::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 3px;
+}
+
+.main-content::-webkit-scrollbar-thumb:hover {
+    background: var(--text-muted);
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: var(--border);
+    border-radius: 2px;
+}
+
+/* ----------------------------------------------------------------
+   RESPONSIVE — Mobile breakpoint at 768px
+   ---------------------------------------------------------------- */
+@media (max-width: 768px) {
+    /* Hide sidebar on mobile */
+    .sidebar {
+        display: none;
+    }
+
+    /* KPI cards stack vertically */
+    .kpi-card {
+        min-width: 100%;
+    }
+
+    /* Reduce content padding */
+    .main-content {
+        padding: 16px;
+    }
+
+    /* Navbar adjustments */
+    .top-navbar {
+        padding: 0 16px;
+    }
+
+    .top-navbar-search {
+        display: none;
+    }
+
+    /* Controls bar stacks */
+    .controls-bar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .controls-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .controls-form .search-input-wrap {
+        width: 100%;
+    }
+
+    .filter-select {
+        width: 100%;
+    }
+
+    /* Table becomes scrollable */
+    .table-card {
+        overflow-x: auto;
+    }
+
+    .task-table {
+        min-width: 600px;
+    }
+
+    /* Form card full width */
+    .form-card {
+        margin: 16px;
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .top-navbar-title {
+        font-size: 16px;
+    }
+
+    .kpi-number {
+        font-size: 24px;
+    }
+
+    .form-card {
+        padding: 20px;
+    }
+}

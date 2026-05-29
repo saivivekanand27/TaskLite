@@ -1,0 +1,105 @@
+@* 
+    _Layout.cshtml — Master layout for the TaskLite application.
+    Provides the app shell: sidebar + top navbar + content area.
+    All pages are rendered inside @RenderBody().
+*@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Charset and viewport for responsive design -->
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="TaskLite — A simple, beautiful task manager built with ASP.NET Core MVC" />
+    <title>@ViewData["Title"] — TaskLite</title>
+
+    <!-- Google Fonts: Inter — clean, modern sans-serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Custom application styles -->
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <!-- App Shell: sidebar + main area side by side -->
+    <div class="app-shell">
+
+        <!-- Sidebar navigation partial -->
+        @await Html.PartialAsync("_Sidebar")
+
+        <!-- Main wrapper: top navbar + scrollable content -->
+        <div class="main-wrapper">
+
+            <!-- Top Navbar -->
+            <header class="top-navbar">
+                <!-- Page title -->
+                <h1 class="top-navbar-title">@ViewData["PageTitle"]</h1>
+
+                <!-- Search bar in the navbar -->
+                <div class="top-navbar-search">
+                    <form method="get" asp-controller="Home" asp-action="Index" class="search-input-wrap">
+                        <!-- Magnifying glass icon -->
+                        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text"
+                               name="search"
+                               class="form-control search-input"
+                               placeholder="Search tasks..."
+                               value="@Context.Request.Query["search"]"
+                               autocomplete="off" />
+                    </form>
+                </div>
+
+                <!-- Spacer pushes avatar to the right -->
+                <div class="top-navbar-spacer"></div>
+
+                <!-- User avatar -->
+                <div class="avatar-circle" title="John Doe">JD</div>
+            </header>
+
+            <!-- Toast notification area -->
+            @if (TempData["SuccessMessage"] != null)
+            {
+                <div class="toast-container" id="toastContainer">
+                    <div class="toast-msg">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="margin-right:6px;vertical-align:-2px;">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        @TempData["SuccessMessage"]
+                    </div>
+                </div>
+            }
+
+            <!-- Scrollable main content area -->
+            <main class="main-content">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 JS (bundle includes Popper) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Toast auto-dismiss script -->
+    <script>
+        (function () {
+            var toast = document.getElementById('toastContainer');
+            if (toast) {
+                setTimeout(function () {
+                    toast.style.transition = 'opacity 0.3s ease';
+                    toast.style.opacity = '0';
+                    setTimeout(function () { toast.remove(); }, 300);
+                }, 3000);
+            }
+        })();
+    </script>
+
+    <!-- Optional per-page scripts -->
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

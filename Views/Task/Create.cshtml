@@ -1,0 +1,71 @@
+@model TaskLite.Models.ViewModels.TaskFormViewModel
+@{
+    ViewData["Title"] = "New Task";
+    ViewData["PageTitle"] = "New Task";
+}
+
+@* ====================================================================
+   CREATE FORM — Centered card with validated inputs
+   ==================================================================== *@
+<div class="form-card">
+    <!-- Header with back arrow -->
+    <div class="form-card-header">
+        <a asp-controller="Home" asp-action="Index" class="form-back-link" title="Back to Dashboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </a>
+        <h2 class="form-card-title">New Task</h2>
+    </div>
+
+    <form asp-controller="Task" asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+
+        <!-- Task Title -->
+        <div class="form-group-custom">
+            <label asp-for="Title" class="form-label-custom">Task Title</label>
+            <input asp-for="Title"
+                   class="form-control form-input-custom"
+                   placeholder="What needs to be done?"
+                   autofocus />
+            <span asp-validation-for="Title" class="form-validation-error"></span>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group-custom">
+            <label asp-for="Description" class="form-label-custom">Description</label>
+            <textarea asp-for="Description"
+                      class="form-control form-input-custom"
+                      rows="4"
+                      placeholder="Add more details (optional)"></textarea>
+            <span asp-validation-for="Description" class="form-validation-error"></span>
+        </div>
+
+        <!-- Due Date -->
+        <div class="form-group-custom">
+            <label asp-for="DueDate" class="form-label-custom">Due Date</label>
+            <input asp-for="DueDate"
+                   type="date"
+                   class="form-control form-input-custom" />
+            <span asp-validation-for="DueDate" class="form-validation-error"></span>
+        </div>
+
+        <!-- Status -->
+        <div class="form-group-custom">
+            <label asp-for="Status" class="form-label-custom">Status</label>
+            <select asp-for="Status" class="form-select form-input-custom">
+                <option value="@TaskLite.Models.TaskItemStatus.Pending">Pending</option>
+                <option value="@TaskLite.Models.TaskItemStatus.Completed">Completed</option>
+                <option value="@TaskLite.Models.TaskItemStatus.Overdue">Overdue</option>
+            </select>
+            <span asp-validation-for="Status" class="form-validation-error"></span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-buttons">
+            <a asp-controller="Home" asp-action="Index" class="btn-ghost">Cancel</a>
+            <button type="submit" class="btn-primary-custom">Save Task</button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,82 @@
+@model TaskLite.Models.ViewModels.TaskFormViewModel
+@{
+    ViewData["Title"] = "Edit Task";
+    ViewData["PageTitle"] = "Edit Task";
+}
+
+@* ====================================================================
+   EDIT FORM — Same layout as Create, pre-filled with existing values.
+   ==================================================================== *@
+<div class="form-card">
+    <!-- Header with back arrow -->
+    <div class="form-card-header">
+        <a asp-controller="Home" asp-action="Index" class="form-back-link" title="Back to Dashboard">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+        </a>
+        <h2 class="form-card-title">Edit Task</h2>
+        <!-- Delete link on the right side of the header -->
+        <a asp-controller="Task" asp-action="Delete" asp-route-id="@Model.Id"
+           class="form-delete-link"
+           title="Delete this task">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:3px;vertical-align:-1px;">
+                <polyline points="3 6 5 6 21 6"></polyline>
+                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+            </svg>
+            Delete Task
+        </a>
+    </div>
+
+    <form asp-controller="Task" asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+
+        <!-- Task Title -->
+        <div class="form-group-custom">
+            <label asp-for="Title" class="form-label-custom">Task Title</label>
+            <input asp-for="Title"
+                   class="form-control form-input-custom"
+                   placeholder="What needs to be done?"
+                   autofocus />
+            <span asp-validation-for="Title" class="form-validation-error"></span>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group-custom">
+            <label asp-for="Description" class="form-label-custom">Description</label>
+            <textarea asp-for="Description"
+                      class="form-control form-input-custom"
+                      rows="4"
+                      placeholder="Add more details (optional)"></textarea>
+            <span asp-validation-for="Description" class="form-validation-error"></span>
+        </div>
+
+        <!-- Due Date -->
+        <div class="form-group-custom">
+            <label asp-for="DueDate" class="form-label-custom">Due Date</label>
+            <input asp-for="DueDate"
+                   type="date"
+                   class="form-control form-input-custom" />
+            <span asp-validation-for="DueDate" class="form-validation-error"></span>
+        </div>
+
+        <!-- Status -->
+        <div class="form-group-custom">
+            <label asp-for="Status" class="form-label-custom">Status</label>
+            <select asp-for="Status" class="form-select form-input-custom">
+                <option value="@TaskLite.Models.TaskItemStatus.Pending">Pending</option>
+                <option value="@TaskLite.Models.TaskItemStatus.Completed">Completed</option>
+                <option value="@TaskLite.Models.TaskItemStatus.Overdue">Overdue</option>
+            </select>
+            <span asp-validation-for="Status" class="form-validation-error"></span>
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-buttons">
+            <a asp-controller="Home" asp-action="Index" class="btn-ghost">Cancel</a>
+            <button type="submit" class="btn-primary-custom">Save Changes</button>
+        </div>
+    </form>
+</div>
